@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pantheon Authoring Kit</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <aside class="side">
+        <div class="brand">
+          <span class="mark">P</span>
+          <div>
+            <h1>Pantheon Authoring Kit</h1>
+            <p id="saveStatus">Ready</p>
+          </div>
+        </div>
+        <nav class="tabs" aria-label="Authoring tools">
+          <button class="active" type="button" data-tab="route">Routes</button>
+          <button type="button" data-tab="clue">Clues</button>
+          <button type="button" data-tab="event">Events</button>
+          <button type="button" data-tab="drafts">Drafts</button>
+        </nav>
+        <div class="export-box">
+          <button id="downloadAll" type="button">Download JSON</button>
+          <button id="clearAll" type="button">Clear Drafts</button>
+        </div>
+      </aside>
+
+      <section class="main">
+        <header class="topbar">
+          <div>
+            <label for="authorName">Author</label>
+            <input id="authorName" type="text" placeholder="Name">
+          </div>
+          <div>
+            <label for="zoneSelect">Zone</label>
+            <select id="zoneSelect"></select>
+          </div>
+          <div>
+            <label for="drawMode">Map Marking</label>
+            <select id="drawMode">
+              <option value="point">Point or Route</option>
+              <option value="polygon">Area</option>
+            </select>
+          </div>
+          <button id="undoPoint" type="button">Undo Point</button>
+          <button id="clearPoints" type="button">Clear Map</button>
+        </header>
+
+        <section class="workspace">
+          <div class="map-panel">
+            <div id="mapStage" class="map-stage">
+              <img id="zoneMap" alt="">
+              <svg id="mapOverlay" aria-hidden="true"></svg>
+            </div>
+          </div>
+
+          <section class="form-panel active" data-panel="route">
+            <h2>Route</h2>
+            <label for="routeName">Route Name</label>
+            <input id="routeName" type="text" placeholder="Gold Road Patrol">
+            <label for="routeTags">Tags</label>
+            <input id="routeTags" type="text" placeholder="patrol, ambush, low-level">
+            <label for="routeCreatures">Mob Suggestions</label>
+            <textarea id="routeCreatures" placeholder="Entries, names, faction, count, behaviour"></textarea>
+            <label for="routeNotes">Notes</label>
+            <textarea id="routeNotes" placeholder="What should happen on this route"></textarea>
+            <button id="saveRoute" type="button">Save Route Draft</button>
+          </section>
+
+          <section class="form-panel" data-panel="clue">
+            <h2>Clue Step</h2>
+            <label for="clueTitle">Title</label>
+            <input id="clueTitle" type="text" placeholder="Smoke Over Astranaar">
+            <label for="clueTier">Tier</label>
+            <select id="clueTier">
+              <option>easy</option>
+              <option>medium</option>
+              <option>hard</option>
+              <option>master</option>
+            </select>
+            <label for="clueType">Type</label>
+            <select id="clueType">
+              <option>cryptic</option>
+              <option>map</option>
+              <option>compass</option>
+              <option>emote</option>
+              <option>bring_item</option>
+              <option>bounty</option>
+              <option>choice</option>
+              <option>puzzle</option>
+            </select>
+            <label for="clueText">Clue Text</label>
+            <textarea id="clueText" placeholder="The wording the player sees"></textarea>
+            <label for="clueSolution">Solution Notes</label>
+            <textarea id="clueSolution" placeholder="Where it is, why, NPCs/items needed, intended answer"></textarea>
+            <button id="saveClue" type="button">Save Clue Draft</button>
+          </section>
+
+          <section class="form-panel" data-panel="event">
+            <h2>World Event</h2>
+            <label for="eventName">Event Name</label>
+            <input id="eventName" type="text" placeholder="The Roadside Wake">
+            <label for="eventTrigger">Trigger</label>
+            <input id="eventTrigger" type="text" placeholder="Time, zone state, rare spawn, clue step">
+            <label for="eventMobs">Mobs and NPCs</label>
+            <textarea id="eventMobs" placeholder="Who appears, where, and what they do"></textarea>
+            <label for="eventRewards">Rewards</label>
+            <textarea id="eventRewards" placeholder="Loot, recipes, clue boost, vendor stock"></textarea>
+            <label for="eventNotes">Notes</label>
+            <textarea id="eventNotes" placeholder="Mood, dialogue, risks, implementation notes"></textarea>
+            <button id="saveEvent" type="button">Save Event Draft</button>
+          </section>
+
+          <section class="form-panel" data-panel="drafts">
+            <h2>Drafts</h2>
+            <div id="draftList" class="draft-list"></div>
+          </section>
+        </section>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
